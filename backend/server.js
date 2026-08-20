@@ -6,9 +6,18 @@ const dotenv = require('dotenv');
 // Load environment variables from .env file
 dotenv.config();
 
+const mongoose = require('mongoose');
+
 // Create Express application
 const app = express();
 const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/hospitalDB';
+
+// Connect to MongoDB
+mongoose.connect(MONGO_URI)
+  .then(() => console.log('MongoDB connected successfully'))
+  .catch((err) => console.log('MongoDB connection error:', err.message));
+
 
 // Enable JSON body parsing middleware
 app.use(express.json());
